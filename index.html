@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Bike Care | Premium Rescue</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- PREMIUM UI/UX CSS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+        :root {
+            --primary: #ff5e14; /* High-energy neon orange */
+            --bg-dark: #0f0f11;
+            --bg-card: #1c1c1f;
+            --text-light: #f5f5f7;
+            --text-muted: #86868b;
+            --glass-bg: rgba(28, 28, 31, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; scroll-behavior: smooth; }
+
+        body { background-color: var(--bg-dark); color: var(--text-light); overflow-x: hidden; }
+
+        /* Glassmorphism Navbar */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.05); padding: 20px 0;
+            display: flex; justify-content: center; gap: 40px;
+        }
+        nav a { color: var(--text-light); text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* Cinematic Hero Section */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(to bottom, rgba(15, 15, 17, 0.3), var(--bg-dark)), url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            padding: 0 20px;
+        }
+        .hero-content { animation: slideUp 1s ease-out; }
+        .hero h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.3rem; color: #ddd; max-width: 600px; margin: 0 auto 30px; font-weight: 300; }
+        
+        /* Modern Button */
+        .btn-glow {
+            background: var(--primary); color: #fff; padding: 18px 40px; border-radius: 50px; font-size: 1.1rem; font-weight: 600;
+            text-decoration: none; display: inline-block; transition: 0.3s; border: none; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 94, 20, 0.4);
+        }
+        .btn-glow:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255, 94, 20, 0.6); }
+
+        /* Section Layouts */
+        .container { max-width: 1200px; margin: 0 auto; padding: 100px 20px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 800; color: #fff; text-transform: uppercase; }
+        .section-header p { color: var(--primary); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 10px; }
+
+        /* Sleek Service Cards */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .card {
+            background: var(--bg-card); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s; position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--primary); transform: scaleX(0); transform-origin: left; transition: 0.4s;
+        }
+        .card:hover { transform: translateY(-10px); background: #232327; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .card:hover::before { transform: scaleX(1); }
+        .card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 25px; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .card p { color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; }
+
+        /* --- INTERACTIVE BOOKING UI --- */
+        .booking-widget {
+            background: var(--bg-card); border-radius: 24px; padding: 50px; border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .step-title { font-size: 1.2rem; margin-bottom: 15px; color: #fff; border-left: 3px solid var(--primary); padding-left: 10px; }
+        
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .option-btn {
+            background: var(--bg-dark); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted);
+            padding: 15px; border-radius: 12px; cursor: pointer; transition: 0.3s; font-weight: 600; font-size: 0.9rem;
+        }
+        .option-btn:hover { border-color: var(--primary); color: #fff; }
+        .option-btn.active { background: rgba(255, 94, 20, 0.1); border-color: var(--primary); color: var(--primary); }
+
+        .time-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin-bottom: 40px; }
+        .time-btn {
+            background: var(--bg-dark); border: 1px solid rgba(255,255,255,0.1); color: #fff;
+            padding: 12px; border-radius: 8px; cursor: pointer; transition: 0.3s; text-align: center;
+        }
+        .time-btn:hover { background: #333; }
+        .time-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        .success-msg { display: none; text-align: center; padding: 40px; animation: fadeIn 0.5s; }
+        .success-msg i { font-size: 4rem; color: #4CAF50; margin-bottom: 20px; }
+
+        /* Floating WhatsApp */
+        .fab {
+            position: fixed; bottom: 40px; right: 40px; width: 60px; height: 60px; background: #25D366;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            color: #fff; font-size: 1.8rem; text-decoration: none; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+            transition: 0.3s; z-index: 1000;
+        }
+        .fab:hover { transform: scale(1.1); }
+
+        /* Animations */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#services">Services</a>
+        <a href="#booking">Book Slot</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Expert Care.<br><span>Zero Wait.</span></h1>
+            <p>Bangalore's premium two-wheeler mechanical and rescue service. Precision tuning, instant response.</p>
+            <a href="#booking" class="btn-glow">Book an Expert Now</a>
+        </div>
+    </div>
+
+    <div class="container" id="services">
+        <div class="section-header">
+            <p>Our Expertise</p>
+            <h2>Precision Services</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>Advanced Diagnostics</h3>
+                <p>Complete mechanical troubleshooting. From complex wiring issues to specialized part replacements like engine shafts, handled with absolute precision.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-oil-can"></i>
+                <h3>Performance Servicing</h3>
+                <p>High-grade synthetic oil changes, hydraulic brake tuning, and drivetrain optimization to keep your commute flawlessly smooth in heavy traffic.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-truck-monster"></i>
+                <h3>Rapid Rescue</h3>
+                <p>Stranded? We deploy immediately for on-the-spot puncture repairs, tube replacements, or fitting premium MRF tires wherever you are.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="booking">
+        <div class="section-header">
+            <p>Live Dashboard</p>
+            <h2>Secure Your Slot</h2>
+        </div>
+
+        <div class="booking-widget" id="booking-app">
+            <div id="booking-form">
+                <div class="step-title">1. Select Required Service</div>
+                <div class="options-grid" id="service-options">
+                    <button class="option-btn active" onclick="selectOption(this, 'service')">Mechanic Repair</button>
+                    <button class="option-btn" onclick="selectOption(this, 'service')">Full Servicing</button>
+                    <button class="option-btn" onclick="selectOption(this, 'service')">Puncture/Tire</button>
+                </div>
+
+                <div class="step-title">2. Select Date</div>
+                <div class="options-grid" id="date-options">
+                    <button class="option-btn active" onclick="selectOption(this, 'date')">Today</button>
+                    <button class="option-btn" onclick="selectOption(this, 'date')">Tomorrow</button>
+                    <button class="option-btn" onclick="selectOption(this, 'date')">Day After</button>
+                </div>
+
+                <div class="step-title">3. Select Available Time</div>
+                <div class="time-slots" id="time-options">
+                    <button class="time-btn" onclick="selectOption(this, 'time')">10:00 AM</button>
+                    <button class="time-btn" onclick="selectOption(this, 'time')">11:30 AM</button>
+                    <button class="time-btn active" onclick="selectOption(this, 'time')">01:00 PM</button>
+                    <button class="time-btn" onclick="selectOption(this, 'time')">03:30 PM</button>
+                    <button class="time-btn" onclick="selectOption(this, 'time')">05:00 PM</button>
+                </div>
+
+                <button class="btn-glow" style="width: 100%; text-align: center; margin-top: 10px;" onclick="confirmBooking()">Confirm Appointment</button>
+            </div>
+
+            <!-- Success Screen -->
+            <div class="success-msg" id="success-screen">
+                <i class="fa-solid fa-circle-check"></i>
+                <h2 style="margin-bottom: 10px;">Slot Confirmed!</h2>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Your mechanic has been assigned. We will contact you shortly.</p>
+                <button class="option-btn" onclick="resetBooking()">Book Another Service</button>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/911234567890" class="fab" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <footer>
+        <p>&copy; 2026 Expert Bike Care. Engineered for the modern rider.</p>
+    </footer>
+
+    <!-- INTERACTIVE UI LOGIC -->
+    <script>
+        // Function to handle the active states of buttons
+        function selectOption(element, category) {
+            let container = element.parentElement;
+            let buttons = container.getElementsByTagName('button');
+            for(let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            element.classList.add('active');
+        }
+
+        // Function to simulate the booking confirmation
+        function confirmBooking() {
+            document.getElementById('booking-form').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+        }
+
+        // Function to reset the dashboard
+        function resetBooking() {
+            document.getElementById('success-screen').style.display = 'none';
+            document.getElementById('booking-form').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
